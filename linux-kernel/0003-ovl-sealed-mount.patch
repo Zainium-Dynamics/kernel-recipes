@@ -1,40 +1,8 @@
-From: Ali Zain <alizain@zainiumdynamics.tech>
-Subject: [PATCH] ovl: add a sealed mount option
-
-A system can keep its base read-only for every caller while a package
-manager installs into the overlay's upper layer.  With a plain read-only
-overlay the mount can be remounted read-write by any privileged process,
-and changes made directly to the upper layer can stay hidden behind
-negative dentries and cached merged directory listings.
-
-Add the "sealed" option.  A sealed overlay is mounted read-only and
-refuses to be remounted read-write, through the same path that already
-keeps an overlay without an upper layer read-only.  Its upper layer stays
-in the stack and may be changed by a trusted writer while it is mounted:
-negative dentries and dentries without an upper alias are checked
-against the upper parent on lookup, and merged directory listings are
-not cached.
-
-An inode that gains an upper alias this way is hashed by the upper inode:
-a lower-only directory stays in the inode cache while anything under it
-runs, and a lookup that found it by its lower inode would fail with ESTALE
-for as long as it is in use.
-
-An upper dentry that was unlinked or renamed over is unhashed, so a merged
-dentry that points to one is stale and is looked up again.
-
-The directories that hold programs and libraries are protected: there, an
-entry in the upper layer, a whiteout or an opaque directory never hides
-what the lower layer has, so nothing written to the upper layer can replace
-a program of the base.
-
-Signed-off-by: Ali Zain <alizain@zainiumdynamics.tech>
----
 diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems/overlayfs.rst
-index 16c35b4..e5e9ed8 100644
+index e01f781..24ece0f 100644
 --- a/Documentation/filesystems/overlayfs.rst
 +++ b/Documentation/filesystems/overlayfs.rst
-@@ -876,6 +876,26 @@ not crashed and contents of upperdir are intact, the "volatile" directory
+@@ -883,6 +883,26 @@ not crashed and contents of upperdir are intact, the "volatile" directory
  can be removed.
  
  
@@ -62,9 +30,10 @@ index 16c35b4..e5e9ed8 100644
  ----------
  
 diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index e3aa093..8c97cb9 100644
 --- a/fs/overlayfs/inode.c
 +++ b/fs/overlayfs/inode.c
-@@ -1176,6 +1176,13 @@ static bool ovl_hash_bylower(struct super_block *sb, struct dentry *upper,
+@@ -1192,6 +1192,13 @@ static bool ovl_hash_bylower(struct super_block *sb, struct dentry *upper,
  	if (!lower)
  		return false;
  
@@ -79,11 +48,12 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	if (index)
  		return true;
 diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
+index ddf6025..fcc5fb5 100644
 --- a/fs/overlayfs/namei.c
 +++ b/fs/overlayfs/namei.c
-@@ -1087,6 +1087,52 @@ struct ovl_lookup_ctx {
- 	unsigned int ctr;
- };
+@@ -1119,6 +1119,52 @@ static bool ovl_is_lowerdata_redirect(struct ovl_lookup_ctx *ctx,
+ 	       d->metacopy && d->absolute_redirect;
+ }
  
 +/* Top-level directories of a sealed overlay where the lower layer always wins */
 +static const char * const ovl_sealed_protected[] = {
@@ -134,7 +104,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
  static int ovl_lookup_layers(struct ovl_lookup_ctx *ctx, struct ovl_lookup_data *d)
  {
  	struct dentry *dentry = ctx->dentry;
-@@ -1110,6 +1156,26 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx *ctx, struct ovl_lookup_data
+@@ -1142,6 +1188,26 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx *ctx, struct ovl_lookup_data
  		if (err)
  			return err;
  
@@ -162,10 +132,10 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
  			return -EREMOTE;
  
 diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
-index 7f35583..a0f4687 100644
+index 21b4cf9..32ac6f2 100644
 --- a/fs/overlayfs/overlayfs.h
 +++ b/fs/overlayfs/overlayfs.h
-@@ -944,7 +944,7 @@ int ovl_fill_super(struct super_block *sb, struct fs_context *fc);
+@@ -965,7 +965,7 @@ int ovl_fill_super(struct super_block *sb, struct fs_context *fc);
  /* Will this overlay be forced to mount/remount ro? */
  static inline bool ovl_force_readonly(struct ovl_fs *ofs)
  {
@@ -175,7 +145,7 @@ index 7f35583..a0f4687 100644
  
  /* xattr.c */
 diff --git a/fs/overlayfs/ovl_entry.h b/fs/overlayfs/ovl_entry.h
-index 80cad4e..00dafed 100644
+index 04c9ddf..c5c77f1 100644
 --- a/fs/overlayfs/ovl_entry.h
 +++ b/fs/overlayfs/ovl_entry.h
 @@ -19,6 +19,7 @@ struct ovl_config {
@@ -187,7 +157,7 @@ index 80cad4e..00dafed 100644
  
  struct ovl_sb {
 diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
-index 5a15e54..6dc0aca 100644
+index d1ca4a9..ac5f92f 100644
 --- a/fs/overlayfs/params.c
 +++ b/fs/overlayfs/params.c
 @@ -60,6 +60,7 @@ enum ovl_opt {
@@ -198,7 +168,7 @@ index 5a15e54..6dc0aca 100644
  	Opt_override_creds,
  };
  
-@@ -175,6 +176,7 @@ const struct fs_parameter_spec ovl_parameter_spec[] = {
+@@ -194,6 +195,7 @@ const struct fs_parameter_spec ovl_parameter_spec[] = {
  	fsparam_enum("verity",              Opt_verity, ovl_parameter_verity),
  	fsparam_enum("fsync",               Opt_fsync, ovl_parameter_fsync),
  	fsparam_flag("volatile",            Opt_volatile),
@@ -206,7 +176,7 @@ index 5a15e54..6dc0aca 100644
  	fsparam_flag_no("override_creds",   Opt_override_creds),
  	{}
  };
-@@ -693,6 +695,9 @@ static int ovl_parse_param(struct fs_context *fc, struct fs_parameter *param)
+@@ -707,6 +709,9 @@ static int ovl_parse_param(struct fs_context *fc, struct fs_parameter *param)
  	case Opt_volatile:
  		config->fsync_mode = OVL_FSYNC_VOLATILE;
  		break;
@@ -216,7 +186,7 @@ index 5a15e54..6dc0aca 100644
  	case Opt_userxattr:
  		config->userxattr = true;
  		break;
-@@ -1100,6 +1105,8 @@ int ovl_show_options(struct seq_file *m, struct dentry *dentry)
+@@ -1151,6 +1156,8 @@ int ovl_show_options(struct seq_file *m, struct dentry *dentry)
  		seq_printf(m, ",fsync=%s", ovl_fsync_mode(&ofs->config));
  	if (ofs->config.userxattr)
  		seq_puts(m, ",userxattr");
@@ -226,13 +196,13 @@ index 5a15e54..6dc0aca 100644
  		seq_printf(m, ",verity=%s",
  			   ovl_verity_mode(&ofs->config));
 diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
-index 7d6f7f6..a4a2f31 100644
+index 4cd4af0..12986f9 100644
 --- a/fs/overlayfs/readdir.c
 +++ b/fs/overlayfs/readdir.c
-@@ -486,7 +486,8 @@ static struct ovl_dir_cache *ovl_cache_get(struct dentry *dentry)
+@@ -509,7 +509,8 @@ static struct ovl_dir_cache *ovl_dir_cache_get(struct file *file)
  	struct inode *inode = d_inode(dentry);
  
- 	cache = ovl_dir_cache(inode);
+ 	cache = ovl_dir_cache_check(inode, true);
 -	if (cache && ovl_inode_version_get(inode) == cache->version) {
 +	if (cache && ovl_inode_version_get(inode) == cache->version &&
 +	    !OVL_FS(dentry->d_sb)->config.sealed) {
@@ -240,7 +210,7 @@ index 7d6f7f6..a4a2f31 100644
  		cache->refcount++;
  		return cache;
 diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index bd0a3f9..191d0e2 100644
+index 5cbf11b..fc493e3 100644
 --- a/fs/overlayfs/super.c
 +++ b/fs/overlayfs/super.c
 @@ -118,6 +118,37 @@ static int ovl_revalidate_real(struct dentry *d, unsigned int flags, bool weak)
@@ -305,7 +275,7 @@ index bd0a3f9..191d0e2 100644
  	if (upper)
  		ret = ovl_revalidate_real(upper, flags, weak);
  
-@@ -1462,7 +1503,7 @@ static int ovl_fill_super_creds(struct fs_context *fc, struct super_block *sb)
+@@ -1506,7 +1547,7 @@ static int ovl_fill_super_creds(struct fs_context *fc, struct super_block *sb)
  		return err;
  
  	/* If the upper fs is nonexistent, we mark overlayfs r/o too */
@@ -315,7 +285,7 @@ index bd0a3f9..191d0e2 100644
  
  	if (ovl_has_fsid(ofs) && ovl_upper_mnt(ofs)) {
 diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-index b41f478..37eb1ea 100644
+index b31b8f7..91df609 100644
 --- a/fs/overlayfs/util.c
 +++ b/fs/overlayfs/util.c
 @@ -192,6 +192,8 @@ void ovl_dentry_init_flags(struct dentry *dentry, struct dentry *upperdentry,
