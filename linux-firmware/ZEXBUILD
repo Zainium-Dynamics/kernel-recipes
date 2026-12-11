@@ -1,6 +1,6 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=linux-firmware
-pkgver=20261019
+pkgver=20261124
 pkgrel=0
 source="https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-$pkgver.tar.xz"
 makedepends="zstd parallel rdfind coreutils findutils"
