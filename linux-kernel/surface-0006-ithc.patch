@@ -89,23 +89,21 @@ diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
 index cc73aad7c..e347d57e8 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -1537,6 +1537,8 @@ source "drivers/hid/intel-thc-hid/Kconfig"
- 
- source "drivers/hid/ipts/Kconfig"
+@@ -1554,3 +1554,5 @@ source "drivers/hid/intel-thc-hid/Kconfig"
+ source "drivers/hid/intel-thc-hid/Kconfig"
  
 +source "drivers/hid/ithc/Kconfig"
 +
  endif # HID
- 
- # USB support may be used with HID disabled
 diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
 index 3d26c2289..30970c797 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
-@@ -186,3 +186,4 @@ obj-$(CONFIG_SURFACE_HID_CORE)  += surface-hid/
- obj-$(CONFIG_INTEL_THC_HID)     += intel-thc-hid/
+@@ -185,3 +185,5 @@ obj-$(CONFIG_AMD_SFH_HID)       += amd-sfh-hid/
+ obj-$(CONFIG_SURFACE_HID_CORE)  += surface-hid/
  
- obj-$(CONFIG_HID_IPTS)          += ipts/
+ obj-$(CONFIG_INTEL_THC_HID)     += intel-thc-hid/
++
 +obj-$(CONFIG_HID_ITHC)          += ithc/
 diff --git a/drivers/hid/ithc/Kbuild b/drivers/hid/ithc/Kbuild
 new file mode 100644
