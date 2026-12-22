@@ -1,6 +1,6 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=linux-kernel
-pkgver=7.3.8
+pkgver=7.3.10
 pkgrel=0
 # the one place the kernel's name is set: the image is kernel/$_kernel and the release
 # $_kernel-<major>.<minor>, so the module dir and boot paths stay the same across point releases
@@ -9,7 +9,7 @@ _krel="$_kernel-${pkgver%.*}"
 # NVIDIA's open kernel modules (RTX 20 series and newer), built here so they are signed with
 # this kernel's key; their GSP firmware comes from the driver of the same version. Flatpak
 # apps get the matching userspace from Flathub's GL.nvidia extension.
-_nvver=620.70.06
+_nvver=620.85.02
 # the version before it, built instead when $_nvver does not build on this kernel yet
 _nvprev=620.70.06
 # the kernel goes to the kernel tier (ESP, `zex kernel`); its modules to the base
