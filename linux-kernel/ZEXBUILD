@@ -256,9 +256,7 @@ int main(void)
 EOF
 	cc -static -O2 -o "$t/init" "$t/init.c"
 	printf 'dir /dev 0755 0 0\nnod /dev/console 0600 0 0 c 5 1\nfile /quantra-ramfs %s 0755 0 0\n' "$t/init" > "$t/list"
-	# no make target for this host tool; it's standalone C, so compile it like the init
-	cc -O2 -o "$t/gen_init_cpio" usr/gen_init_cpio.c
-	"$t/gen_init_cpio" "$t/list" | gzip -9 > "$t/initrd.gz"
+	usr/gen_init_cpio "$t/list" | gzip -9 > "$t/initrd.gz"
 
 	timeout 900 qemu-system-x86_64 -m 1024 -smp 2 -cpu qemu64 -nographic -no-reboot \
 		-kernel arch/x86/boot/bzImage -initrd "$t/initrd.gz" \
