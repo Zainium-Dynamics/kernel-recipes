@@ -1,6 +1,6 @@
 [package]
 name             = "limine"
-version          = "12.9.6"
+version          = "12.12.0"
 description      = "The limine tool (bios-install, enroll-config); the boot files are in limine-boot"
 license          = "BSD-2-Clause"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"
