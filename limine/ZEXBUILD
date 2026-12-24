@@ -1,6 +1,6 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=limine
-pkgver=12.9.6
+pkgver=12.12.0
 pkgrel=1
 subpackages="limine-boot"
 source="https://github.com/limine-bootloader/limine/releases/download/v$pkgver/limine-$pkgver.tar.gz"
