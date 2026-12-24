@@ -1,6 +1,6 @@
 [package]
 name             = "limine-boot"
-version          = "12.9.6"
+version          = "12.12.0"
 description      = "Limine's UEFI and BIOS boot files for the EFI partition, installed by zex kernel"
 license          = "BSD-2-Clause"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"
