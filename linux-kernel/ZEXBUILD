@@ -256,6 +256,9 @@ int main(void)
 EOF
 	cc -static -O2 -o "$t/init" "$t/init.c"
 	printf 'dir /dev 0755 0 0\nnod /dev/console 0600 0 0 c 5 1\nfile /quantra-ramfs %s 0755 0 0\n' "$t/init" > "$t/list"
+	# 7.4's bzImage build skips this host tool when no embedded initramfs is
+	# configured; build it from source if it isn't there.
+	[ -x usr/gen_init_cpio ] || cc -O2 -o usr/gen_init_cpio usr/gen_init_cpio.c
 	usr/gen_init_cpio "$t/list" | gzip -9 > "$t/initrd.gz"
 
 	timeout 900 qemu-system-x86_64 -m 1024 -smp 2 -cpu qemu64 -nographic -no-reboot \
