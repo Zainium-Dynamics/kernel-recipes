@@ -27,6 +27,7 @@ source="https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-$pkgver.tar.xz
 surface-0002-surface3.patch
 surface-0003-mwifiex.patch
 surface-0004-ath10k.patch
+surface-0005-ipts.patch
 surface-0006-ithc.patch
 surface-0007-surface-sam.patch
 surface-0008-surface-sam-over-hid.patch
@@ -34,6 +35,7 @@ surface-0009-surface-button.patch
 surface-0010-surface-typecover.patch
 surface-0011-surface-shutdown.patch
 surface-0012-surface-gpe.patch
+surface-0013-cameras.patch
 surface-0014-amd-gpio.patch
 surface-0015-hid-surface.patch
 zainium.config
@@ -71,10 +73,9 @@ build() {
 	for p in 0001-zainium-system-paths.patch 0002-zainium-module-dir.patch 0003-ovl-sealed-mount.patch; do
 		patch -p1 < "$SRCDIR/$p"
 	done
-	# Microsoft Surface support from linux-surface (github.com/linux-surface/linux-surface),
-	# forward-ported from its 7.3 set (no official 7.4 yet) with 0003/0007 rebased. Dropped for
-	# 7.4: 0001-secureboot (reverts the PE NX flag, adds a lockdown bypass), and 0005-ipts +
-	# 0013-cameras, which patch the iommu core that 7.4 restructured (re-add from linux-surface 7.4)
+	# Microsoft Surface support: linux-surface's v7.4 patch set (github.com/linux-surface/linux-surface).
+	# 0001-secureboot is dropped (it reverts the PE NX flag and adds a lockdown bypass, against Zainium's
+	# integrity model); everything else applies, including 0005-ipts and 0013-cameras (iommu + IPU3).
 	for p in "$SRCDIR"/surface-0*.patch; do
 		patch -p1 < "$p"
 	done

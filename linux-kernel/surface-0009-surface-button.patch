@@ -1,7 +1,8 @@
-From 9977177a168dda73c96ccc059319462fcaddbf20 Mon Sep 17 00:00:00 2001
+From 6a01b81c26bf254df217b5a89cf89635a59fa596 Mon Sep 17 00:00:00 2001
 From: Sachi King <nakato@nakato.io>
 Date: Tue, 5 Oct 2021 00:05:09 +1100
-Subject: [PATCH] Input: soc_button_array - support AMD variant Surface devices
+Subject: [PATCH 1/3] Input: soc_button_array - support AMD variant Surface
+ devices
 
 The power button on the AMD variant of the Surface Laptop uses the
 same MSHW0040 device ID as the 5th and later generation of Surface
@@ -20,7 +21,7 @@ Patchset: surface-button
  1 file changed, 8 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/input/misc/soc_button_array.c b/drivers/input/misc/soc_button_array.c
-index 064243677..aa86f0007 100644
+index 863e9d8c2..521c0b1c1 100644
 --- a/drivers/input/misc/soc_button_array.c
 +++ b/drivers/input/misc/soc_button_array.c
 @@ -547,8 +547,8 @@ static const struct soc_device_data soc_device_MSHW0028 = {
@@ -75,10 +76,10 @@ index 064243677..aa86f0007 100644
 -- 
 2.56.1
 
-From 046369429c7fe835118ebe154182cea4ef888da1 Mon Sep 17 00:00:00 2001
+From 171b25050429c7f08072191345f5c420db6e0776 Mon Sep 17 00:00:00 2001
 From: Sachi King <nakato@nakato.io>
 Date: Tue, 5 Oct 2021 00:22:57 +1100
-Subject: [PATCH] platform/surface: surfacepro3_button: don't load on amd
+Subject: [PATCH 2/3] platform/surface: surfacepro3_button: don't load on amd
  variant
 
 The AMD variant of the Surface Laptop report 0 for their OEM platform
@@ -146,11 +147,11 @@ index b38aa0100..add5d003b 100644
 -- 
 2.56.1
 
-From 53e7106a85f9f4608667d663702aec4f61ea584a Mon Sep 17 00:00:00 2001
+From 1a9e5d582708377b850c495a1e4aff444f95c592 Mon Sep 17 00:00:00 2001
 From: Jan Baisch <jan.baisch@protonmail.com>
 Date: Wed, 12 Aug 2026 16:34:02 +0200
-Subject: [PATCH] Input: soc_button_array: defer MSHW0040 probe until GPIO is
- ready
+Subject: [PATCH 3/3] Input: soc_button_array: defer MSHW0040 probe until GPIO
+ is ready
 
 MSHW0040 Surface devices use GPIO index 0 for the physical power
 button. On the Surface Pro 12 for Business Intel, soc_button_array
@@ -190,7 +191,7 @@ Patchset: surface-button
  1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/input/misc/soc_button_array.c b/drivers/input/misc/soc_button_array.c
-index aa86f0007..80f8bb3f6 100644
+index 521c0b1c1..5ce5255a4 100644
 --- a/drivers/input/misc/soc_button_array.c
 +++ b/drivers/input/misc/soc_button_array.c
 @@ -560,13 +560,27 @@ static int soc_device_check_MSHW0040(struct device *dev)
