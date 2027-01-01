@@ -1,15 +1,18 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=linux-kernel
-pkgver=7.3.10
+pkgver=7.4
 pkgrel=0
 # the one place the kernel's name is set: the image is kernel/$_kernel and the release
 # $_kernel-<major>.<minor>, so the module dir and boot paths stay the same across point releases
 _kernel=linux-zainium
-_krel="$_kernel-${pkgver%.*}"
+# major.minor of pkgver (7.4 or 7.4.3 -> 7.4), stable across point releases
+_mm="${pkgver%.*}"
+case "$_mm" in *.*) ;; *) _mm="$pkgver" ;; esac
+_krel="$_kernel-$_mm"
 # NVIDIA's open kernel modules (RTX 20 series and newer), built here so they are signed with
 # this kernel's key; their GSP firmware comes from the driver of the same version. Flatpak
 # apps get the matching userspace from Flathub's GL.nvidia extension.
-_nvver=620.85.02
+_nvver=620.70.06
 # the version before it, built instead when $_nvver does not build on this kernel yet
 _nvprev=620.70.06
 # the kernel goes to the kernel tier (ESP, `zex kernel`); its modules to the base
@@ -70,9 +73,9 @@ build() {
 	for p in 0001-zainium-system-paths.patch 0002-zainium-module-dir.patch 0003-ovl-sealed-mount.patch; do
 		patch -p1 < "$SRCDIR/$p"
 	done
-	# Microsoft Surface support from linux-surface (patches/7.3 and configs/surface-7.3.config,
-	# github.com/linux-surface/linux-surface), without 0001-secureboot: it reverts the PE
-	# header's NX flag and adds a lockdown bypass for hibernation
+	# Microsoft Surface support: linux-surface's v7.4 patch set (github.com/linux-surface/linux-surface).
+	# 0001-secureboot is dropped (it reverts the PE NX flag and adds a lockdown bypass, against Zainium's
+	# integrity model); everything else applies, including 0005-ipts and 0013-cameras (iommu + IPU3).
 	for p in "$SRCDIR"/surface-0*.patch; do
 		patch -p1 < "$p"
 	done
@@ -254,7 +257,10 @@ int main(void)
 EOF
 	cc -static -O2 -o "$t/init" "$t/init.c"
 	printf 'dir /dev 0755 0 0\nnod /dev/console 0600 0 0 c 5 1\nfile /quantra-ramfs %s 0755 0 0\n' "$t/init" > "$t/list"
-	usr/gen_init_cpio "$t/list" | gzip -9 > "$t/initrd.gz"
+	# 7.x moved gen_init_cpio to scripts/ and bzImage skips it when no embedded
+	# initramfs is configured; build it from source if it isn't there.
+	[ -x scripts/gen_init_cpio ] || cc -O2 -o scripts/gen_init_cpio scripts/gen_init_cpio.c
+	scripts/gen_init_cpio "$t/list" | gzip -9 > "$t/initrd.gz"
 
 	timeout 900 qemu-system-x86_64 -m 1024 -smp 2 -cpu qemu64 -nographic -no-reboot \
 		-kernel arch/x86/boot/bzImage -initrd "$t/initrd.gz" \

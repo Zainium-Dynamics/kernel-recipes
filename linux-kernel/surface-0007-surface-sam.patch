@@ -1,8 +1,8 @@
-From 1cd167f69a9bd3039a4d031c0ff21b3dba78b530 Mon Sep 17 00:00:00 2001
+From 5393a4fbe1ebfb7eb323c8e5bcf917e00b1814be Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Fri, 17 Jun 2022 02:14:00 +0200
-Subject: [PATCH] rtc: Add basic support for RTC via Surface System Aggregator
- Module
+Subject: [PATCH 01/30] rtc: Add basic support for RTC via Surface System
+ Aggregator Module
 
 Signed-off-by: Maximilian Luz <luzmaximilian@gmail.com>
 Patchset: surface-sam
@@ -14,10 +14,10 @@ Patchset: surface-sam
  create mode 100644 drivers/rtc/rtc-surface.c
 
 diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index dcf9bdaea..a44d2b4b6 100644
+index 73ec9230e..138ce9896 100644
 --- a/drivers/rtc/Kconfig
 +++ b/drivers/rtc/Kconfig
-@@ -1446,6 +1446,13 @@ config RTC_DRV_NTXEC
+@@ -1451,6 +1451,13 @@ config RTC_DRV_NTXEC
  	  embedded controller found in certain e-book readers designed by the
  	  original design manufacturer Netronix.
  
@@ -32,10 +32,10 @@ index dcf9bdaea..a44d2b4b6 100644
  
  config RTC_DRV_ASM9260
 diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 0347645b0..34f2cacd0 100644
+index 46f1a0fc2..f86e827c1 100644
 --- a/drivers/rtc/Makefile
 +++ b/drivers/rtc/Makefile
-@@ -185,6 +185,7 @@ obj-$(CONFIG_RTC_DRV_SUN4V)	+= rtc-sun4v.o
+@@ -186,6 +186,7 @@ obj-$(CONFIG_RTC_DRV_SUN4V)	+= rtc-sun4v.o
  obj-$(CONFIG_RTC_DRV_SUN6I)	+= rtc-sun6i.o
  obj-$(CONFIG_RTC_DRV_SUNPLUS)	+= rtc-sunplus.o
  obj-$(CONFIG_RTC_DRV_SUNXI)	+= rtc-sunxi.o
@@ -181,11 +181,11 @@ index 000000000..f6c17c4e9
 -- 
 2.56.1
 
-From adde297451aca684714bb1fcb52bd68588f1e2fe Mon Sep 17 00:00:00 2001
+From 97b5a565aa50b638cc3f6fc35b8506c57db1eb52 Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sun, 20 Apr 2025 01:05:14 +0200
-Subject: [PATCH] platform/surface: aggregator_registry: Add Surface Laptop 7
- (ACPI)
+Subject: [PATCH 02/30] platform/surface: aggregator_registry: Add Surface
+ Laptop 7 (ACPI)
 
 Patchset: surface-sam
 ---
@@ -193,10 +193,10 @@ Patchset: surface-sam
  1 file changed, 3 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 2cb8278d9..a91d72a7d 100644
+index cf3ae252b..86799012d 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
-@@ -486,6 +486,9 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+@@ -488,6 +488,9 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	/* Surface Laptop 6 */
  	{ "MSHW0530", (unsigned long)ssam_node_group_sl6 },
  
@@ -209,11 +209,11 @@ index 2cb8278d9..a91d72a7d 100644
 -- 
 2.56.1
 
-From c35d506570b3856ad153d3ea2bd887ae6835a225 Mon Sep 17 00:00:00 2001
+From 18c09952259577a705000de85a853f42e9ae9b32 Mon Sep 17 00:00:00 2001
 From: Jan Baisch <jan.baisch@protonmail.com>
 Date: Wed, 12 Aug 2026 14:52:38 +0200
-Subject: [PATCH] platform/surface: aggregator_registry: Add Surface Pro 12
- (Intel)
+Subject: [PATCH 03/30] platform/surface: aggregator_registry: Add Surface Pro
+ 12 (Intel)
 
 Add SAM client device nodes for the Surface Pro 12 (Intel), identified
 by the MSHW0743 platform-hub ACPI ID.
@@ -233,10 +233,10 @@ Patchset: surface-sam
  1 file changed, 3 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index a91d72a7d..acb8de097 100644
+index 86799012d..0162fb4dd 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
-@@ -459,6 +459,9 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+@@ -461,6 +461,9 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	/* Surface Pro 11 */
  	{ "MSHW0583", (unsigned long)ssam_node_group_sp9 },
  
@@ -249,10 +249,10 @@ index a91d72a7d..acb8de097 100644
 -- 
 2.56.1
 
-From 2c8996b1964aef8277ccf041d64902d60e87da93 Mon Sep 17 00:00:00 2001
+From bf173753660ef6983dd696aa90c6fca5774811a8 Mon Sep 17 00:00:00 2001
 From: Peter Marshall <petms@proton.me>
 Date: Mon, 22 Jun 2026 11:26:33 -0400
-Subject: [PATCH] platform/surface: platform_profile: add fan power state
+Subject: [PATCH 04/30] platform/surface: platform_profile: add fan power state
  handling
 
 Add functionality that switches the fan off if a fan is present when
@@ -265,7 +265,7 @@ Patchset: surface-sam
  1 file changed, 63 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_platform_profile.c b/drivers/platform/surface/surface_platform_profile.c
-index 0e479e35e..203d21aa7 100644
+index 52c574472..de516ae8f 100644
 --- a/drivers/platform/surface/surface_platform_profile.c
 +++ b/drivers/platform/surface/surface_platform_profile.c
 @@ -32,6 +32,11 @@ enum ssam_fan_profile {
@@ -369,10 +369,10 @@ index 0e479e35e..203d21aa7 100644
 -- 
 2.56.1
 
-From db6436e4f42af05ec10ca1eda9dee0d95067dbbb Mon Sep 17 00:00:00 2001
+From fedaa7401fcc8a59f6e69d7bc1a87dc6545b386c Mon Sep 17 00:00:00 2001
 From: Wu Enqiang <janussss@163.com>
 Date: Sat, 24 Oct 2026 13:49:21 +0800
-Subject: [PATCH] surface: aggregator: propagate -EPROBE_DEFER from
+Subject: [PATCH 05/30] surface: aggregator: propagate -EPROBE_DEFER from
  ssam_irq_setup()
 
 gpiod_get() can fail with -EPROBE_DEFER when the GPIO controller
@@ -436,12 +436,12 @@ index 6a8430cb9..8846d22c6 100644
 -- 
 2.56.1
 
-From 891c5d7dbdedfb730fe70b66c791eb046401fe8a Mon Sep 17 00:00:00 2001
+From f5832186c8888281526c72a455a989a34010d323 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 11:00:38 +0100
-Subject: [PATCH] platform/surface: platform_profile: fix uninitialized return
- in pm_prepare
+Subject: [PATCH 06/30] platform/surface: platform_profile: fix uninitialized
+ return in pm_prepare
 
 surface_platform_profile_pm_prepare() declares "int status;" without an
 initializer and only assigns it inside the "if (tpd->has_fan)" block.
@@ -468,7 +468,7 @@ Patchset: surface-sam
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/platform/surface/surface_platform_profile.c b/drivers/platform/surface/surface_platform_profile.c
-index 203d21aa7..38d2c3b23 100644
+index de516ae8f..887cf2aeb 100644
 --- a/drivers/platform/surface/surface_platform_profile.c
 +++ b/drivers/platform/surface/surface_platform_profile.c
 @@ -260,7 +260,7 @@ static int surface_platform_profile_probe(struct ssam_device *sdev)
@@ -483,12 +483,12 @@ index 203d21aa7..38d2c3b23 100644
 -- 
 2.56.1
 
-From 41f9a4cd0cb01d812ae4e7ceb0ac55556b725348 Mon Sep 17 00:00:00 2001
+From 1d4e69f1ee263ee927935b6fc7da73208f0d2bfb Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 9 Nov 2026 18:04:52 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add thermal sensors
- and fan speed for Surface Book 3
+Subject: [PATCH 07/30] platform/surface: aggregator_registry: Add thermal
+ sensors and fan speed for Surface Book 3
 
 The Surface Book 3 EC provides the same thermal sensor (TMP, function 2)
 and fan speed (FAN, instance 1) interfaces as the newer devices that
@@ -517,7 +517,7 @@ Patchset: surface-sam
  1 file changed, 2 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index acb8de097..b5b7f24bc 100644
+index 0162fb4dd..5452d7c4c 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -241,6 +241,8 @@ static const struct software_node *ssam_node_group_sb3[] = {
@@ -532,11 +532,12 @@ index acb8de097..b5b7f24bc 100644
 -- 
 2.56.1
 
-From 12ace18d83c59fae495a06b8ba68964649af5c23 Mon Sep 17 00:00:00 2001
+From b0bfd0e1302d3a5513740568a6d809884be56315 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 12:33:06 +0100
-Subject: [PATCH] hwmon: surface_temp: Add support for the KIP thermal sensors
+Subject: [PATCH 08/30] hwmon: surface_temp: Add support for the KIP thermal
+ sensors
 
 On the Surface Book 3, the base (keyboard and peripheral controller, KIP)
 has its own set of thermal sensors behind the same TMP interface as the
@@ -563,7 +564,7 @@ Patchset: surface-sam
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/hwmon/surface_temp.c b/drivers/hwmon/surface_temp.c
-index cd21f331f..ba51c567a 100644
+index 8510bfa60..078c1adb2 100644
 --- a/drivers/hwmon/surface_temp.c
 +++ b/drivers/hwmon/surface_temp.c
 @@ -216,6 +216,7 @@ static int ssam_temp_probe(struct ssam_device *sdev)
@@ -577,11 +578,11 @@ index cd21f331f..ba51c567a 100644
 -- 
 2.56.1
 
-From 473404ea3120a6499542841986cf105800dda917 Mon Sep 17 00:00:00 2001
+From ab4d54cfb1004aa41436300104f0b30b5339d248 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 12:33:06 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add base thermal
+Subject: [PATCH 09/30] platform/surface: aggregator_registry: Add base thermal
  sensors for Surface Book 3
 
 The Surface Book 3 base provides a second set of thermal sensors on the
@@ -611,7 +612,7 @@ Patchset: surface-sam
  1 file changed, 7 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index b5b7f24bc..1fa4c2fd9 100644
+index 5452d7c4c..6e5439f02 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -95,6 +95,12 @@ static const struct software_node ssam_node_tmp_sensors = {
@@ -638,11 +639,11 @@ index b5b7f24bc..1fa4c2fd9 100644
 -- 
 2.56.1
 
-From 6c6050783010b62a836419b6c3133254b7b01179 Mon Sep 17 00:00:00 2001
+From 5e5dc0cc706e5f0db32764ff7d6a4df5999cdfdd Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 13:15:45 +0100
-Subject: [PATCH] hwmon: surface_fan: Add support for the KIP fans
+Subject: [PATCH 10/30] hwmon: surface_fan: Add support for the KIP fans
 
 The Surface Book 3 base (keyboard and peripheral controller, KIP) has
 two fans of its own, with the same FAN interface as the fan on the main
@@ -685,12 +686,12 @@ index aafb4ac92..5fb18ae6c 100644
 -- 
 2.56.1
 
-From 8c8d08e474c8182875bc23208a1cfdb20a68e30c Mon Sep 17 00:00:00 2001
+From 35c278391810ed2d14e3e72a4d855d0b6266a3a5 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 13:15:46 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add base fans for
- Surface Book 3
+Subject: [PATCH 11/30] platform/surface: aggregator_registry: Add base fans
+ for Surface Book 3
 
 The Surface Book 3 base has two fans on the KIP target (instances 1 and
 2), which start up under dGPU load. Add their fan speed nodes below the
@@ -714,7 +715,7 @@ Patchset: surface-sam
  1 file changed, 13 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 1fa4c2fd9..d61dbea04 100644
+index 6e5439f02..d57ff7086 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -107,6 +107,17 @@ static const struct software_node ssam_node_fan_speed = {
@@ -747,12 +748,12 @@ index 1fa4c2fd9..d61dbea04 100644
 -- 
 2.56.1
 
-From 5ea1d1176da955421d6f2b8298c69396c675d6bf Mon Sep 17 00:00:00 2001
+From 5d2b2c564c7f5e9a95c7067129258936cd55bcc2 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 17:00:35 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add has_dptf property
- for battery and AC
+Subject: [PATCH 12/30] platform/surface: aggregator_registry: Add has_dptf
+ property for battery and AC
 
 The battery subsystem of the Surface Aggregator Module EC has two DPTF
 commands: the battery data (command 0x53) and the adapter rating
@@ -808,7 +809,7 @@ Patchset: surface-sam
  1 file changed, 92 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index d61dbea04..a7141dac9 100644
+index d57ff7086..39c2ca7ac 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -51,6 +51,12 @@ static const struct software_node ssam_node_hub_base = {
@@ -1021,10 +1022,10 @@ index d61dbea04..a7141dac9 100644
 -	&ssam_node_bat_main,
 +	&ssam_node_bat_ac_dptf,
 +	&ssam_node_bat_main_dptf,
+ 	&ssam_node_tmp_perf_profile_with_fan,
  	&ssam_node_tmp_sensors,
- 	&ssam_node_hid_kip_keyboard,
- 	&ssam_node_hid_kip_penstash,
-@@ -467,19 +532,19 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+ 	&ssam_node_fan_speed,
+@@ -469,19 +534,19 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	{ "MSHW0116", (unsigned long)ssam_node_group_sp7 },
  
  	/* Surface Pro 7+ */
@@ -1048,7 +1049,7 @@ index d61dbea04..a7141dac9 100644
  
  	/* Surface Pro 12 (Intel) */
  	{ "MSHW0743", (unsigned long)ssam_node_group_sp9 },
-@@ -500,10 +565,10 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+@@ -502,10 +567,10 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	{ "MSHW0114", (unsigned long)ssam_node_group_sl3 },
  
  	/* Surface Laptop 3 (15", AMD) and 4 (15", AMD) */
@@ -1064,11 +1065,11 @@ index d61dbea04..a7141dac9 100644
 -- 
 2.56.1
 
-From 04fe466c8a4c38061bb26931583a9a51bda55fc4 Mon Sep 17 00:00:00 2001
+From 1cad66b1f95139acd1f9ef55efe8a4478d0358ea Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 21:20:34 +0100
-Subject: [PATCH] power: supply: surface_battery: Add DPTF battery data
+Subject: [PATCH 13/30] power: supply: surface_battery: Add DPTF battery data
 
 The battery subsystem of the Surface Aggregator Module EC provides the
 data that platform power management (DPTF) uses: the battery's peak and
@@ -1224,7 +1225,7 @@ index 79cde4dcf..739cbb5ee 100644
 +
 +		Access: Read
 diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index 1273b6082..a3176c34d 100644
+index dac19932c..ef319c072 100644
 --- a/drivers/power/supply/surface_battery.c
 +++ b/drivers/power/supply/surface_battery.c
 @@ -12,6 +12,7 @@
@@ -1489,11 +1490,11 @@ index 1273b6082..a3176c34d 100644
 -- 
 2.56.1
 
-From 3ed63728fde8222964963d576ccd41f26e0ec5a3 Mon Sep 17 00:00:00 2001
+From de77031832dd019f72f63549ed3e17d55620bf7f Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 21:20:45 +0100
-Subject: [PATCH] power: supply: surface_charger: Add the adapter rating
+Subject: [PATCH 14/30] power: supply: surface_charger: Add the adapter rating
 
 The EC also reports the power rating of the connected adapter (DPTF
 ARTG, command 0x0f), next to the power source (PSRC, 0x0d) that the
@@ -1550,7 +1551,7 @@ index 739cbb5ee..176533cd3 100644
 +
 +		Access: Read
 diff --git a/drivers/power/supply/surface_charger.c b/drivers/power/supply/surface_charger.c
-index d4bba6b41..e397a0c98 100644
+index e8e790f65..67321f261 100644
 --- a/drivers/power/supply/surface_charger.c
 +++ b/drivers/power/supply/surface_charger.c
 @@ -11,6 +11,7 @@
@@ -1652,11 +1653,11 @@ index d4bba6b41..e397a0c98 100644
 -- 
 2.56.1
 
-From 3cf237ef10005ddbe4c8dfa407c48713c8401a11 Mon Sep 17 00:00:00 2001
+From bf64a9420b1ed5a3700a0ef3db3be4fdc6d5790a Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Tue, 17 Nov 2026 20:30:03 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Rename SP9 node group
- to SP12
+Subject: [PATCH 15/30] platform/surface: aggregator_registry: Rename SP9 node
+ group to SP12
 
 The ssam_node_group_sp9 group used to be shared by the Surface Pro 9, 10
 and 11 (Intel). Those devices now use ssam_node_group_sp9_dptf, which adds
@@ -1672,7 +1673,7 @@ Patchset: surface-sam
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index a7141dac9..8b3344766 100644
+index 39c2ca7ac..d6597fa16 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -438,7 +438,7 @@ static const struct software_node *ssam_node_group_sp8[] = {
@@ -1684,7 +1685,7 @@ index a7141dac9..8b3344766 100644
  	&ssam_node_root,
  	&ssam_node_hub_kip,
  	&ssam_node_bat_ac,
-@@ -547,7 +547,7 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+@@ -549,7 +549,7 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	{ "MSHW0583", (unsigned long)ssam_node_group_sp9_dptf },
  
  	/* Surface Pro 12 (Intel) */
@@ -1696,11 +1697,11 @@ index a7141dac9..8b3344766 100644
 -- 
 2.56.1
 
-From 3f6006202f3ddc886532470fe620400238bab6f9 Mon Sep 17 00:00:00 2001
+From e14b8c8038e031f729f6e2ac367f442d07016e3f Mon Sep 17 00:00:00 2001
 From: Yuchao Tang <neveltyc@gmail.com>
 Date: Sat, 21 Nov 2026 00:58:25 +0800
-Subject: [PATCH] platform/surface: aggregator_registry: Add thermal sensors
- and fan speed for Surface Laptop Go
+Subject: [PATCH 16/30] platform/surface: aggregator_registry: Add thermal
+ sensors and fan speed for Surface Laptop Go
 
 The Surface Laptop Go EC provides the same thermal sensor and fan speed
 interfaces as newer Surface models, but ssam_node_group_slg1 does not
@@ -1722,7 +1723,7 @@ Patchset: surface-sam
  1 file changed, 2 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 8b3344766..fae51c6da 100644
+index d6597fa16..be1691c5f 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -399,6 +399,8 @@ static const struct software_node *ssam_node_group_slg1[] = {
@@ -1737,11 +1738,11 @@ index 8b3344766..fae51c6da 100644
 -- 
 2.56.1
 
-From 14ebce1e3750e571e5878a884431c1c63cf2e0b9 Mon Sep 17 00:00:00 2001
+From 6fc44308a3cddac60c540d6cfdaf68833d2e60d8 Mon Sep 17 00:00:00 2001
 From: Jan Baisch <jan.baisch@protonmail.com>
 Date: Thu, 17 Dec 2026 20:58:10 +0100
-Subject: [PATCH] platform/surface: aggregator_tabletsw: accept longer POS
- source-list responses
+Subject: [PATCH 17/30] platform/surface: aggregator_tabletsw: accept longer
+ POS source-list responses
 
 The Surface Pro 12 Intel returns 24 bytes for a POS source list with one
 source: count 1, source ID 0 for the Type Cover, and the remaining bytes
@@ -1762,7 +1763,7 @@ Patchset: surface-sam
  1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/platform/surface/surface_aggregator_tabletsw.c b/drivers/platform/surface/surface_aggregator_tabletsw.c
-index 13031c329..40d5d50ec 100644
+index 35f777e9d..6c2caf3b9 100644
 --- a/drivers/platform/surface/surface_aggregator_tabletsw.c
 +++ b/drivers/platform/surface/surface_aggregator_tabletsw.c
 @@ -327,7 +327,7 @@ module_param(tablet_mode_in_slate_state, bool, 0644);
@@ -1807,11 +1808,11 @@ index 13031c329..40d5d50ec 100644
 -- 
 2.56.1
 
-From 7336fe35703090940f4b25900a96eaba5552ad3d Mon Sep 17 00:00:00 2001
+From 21793bd6990ee4714c63ad8ae0a309fe405c7220 Mon Sep 17 00:00:00 2001
 From: Jairo Valdivia <valdiviaprado.ing@gmail.com>
 Date: Mon, 2 Nov 2026 08:46:50 -0700
-Subject: [PATCH] power: supply: surface_charger: Fix positive return value in
- spwr_ac_get_property()
+Subject: [PATCH 18/30] power: supply: surface_charger: Fix positive return
+ value in spwr_ac_get_property()
 
 spwr_ac_update_unlocked() returns 1 when ac->state changes, 0 when
 unchanged, and a negative errno on failure. Checking if (status) in
@@ -1830,7 +1831,7 @@ Patchset: surface-sam
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/power/supply/surface_charger.c b/drivers/power/supply/surface_charger.c
-index e397a0c98..11e39bce9 100644
+index 67321f261..60bbbade5 100644
 --- a/drivers/power/supply/surface_charger.c
 +++ b/drivers/power/supply/surface_charger.c
 @@ -156,8 +156,9 @@ static int spwr_ac_get_property(struct power_supply *psy, enum power_supply_prop
@@ -1847,11 +1848,11 @@ index e397a0c98..11e39bce9 100644
 -- 
 2.56.1
 
-From b56ef9b7825f5878b9b789e94f2cc8ac30742085 Mon Sep 17 00:00:00 2001
+From 68584ff94b3ecf74bde5c13d1858cac2a3495c77 Mon Sep 17 00:00:00 2001
 From: Requiem <magnushegge@gmail.com>
 Date: Thu, 10 Dec 2026 04:01:13 +0100
-Subject: [PATCH] platform/surface: aggregator: Add fingerprint reader target
- category
+Subject: [PATCH 19/30] platform/surface: aggregator: Add fingerprint reader
+ target category
 
 The Microsoft Surface Pro 9 Signature Keyboard (Type Cover V7) with
 Fingerprint Reader exposes an ELAN (04F3:0C7B) Match-on-Chip + SDCP
@@ -1930,12 +1931,12 @@ index d8dbef6b7..47663a78d 100644
 -- 
 2.56.1
 
-From cd52114ea7ed6888154e486a3cd351de8fbf98aa Mon Sep 17 00:00:00 2001
+From 93e63b3076c61d5f3ca4eccbf2b4b978153c502d Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 7 Dec 2026 16:37:40 +0100
-Subject: [PATCH] power: supply: surface_battery: Don't create an empty dptf
- directory
+Subject: [PATCH 20/30] power: supply: surface_battery: Don't create an empty
+ dptf directory
 
 The is_visible() callback of the "dptf" group only hides the attributes.
 sysfs still creates the directory of a named group then, so a battery
@@ -1956,7 +1957,7 @@ Patchset: surface-sam
  1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index a3176c34d..286eb3f1f 100644
+index ef319c072..5a90bc0b6 100644
 --- a/drivers/power/supply/surface_battery.c
 +++ b/drivers/power/supply/surface_battery.c
 @@ -840,17 +840,19 @@ static struct attribute *spwr_dptf_attrs[] = {
@@ -1985,12 +1986,12 @@ index a3176c34d..286eb3f1f 100644
 -- 
 2.56.1
 
-From 5917133410d2d836a9409af875ddf7586f0acb62 Mon Sep 17 00:00:00 2001
+From bf1d1f4822c0f4697705bd3a22abb825f2dd1631 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 7 Dec 2026 16:37:41 +0100
-Subject: [PATCH] power: supply: surface_charger: Don't create an empty dptf
- directory
+Subject: [PATCH 21/30] power: supply: surface_charger: Don't create an empty
+ dptf directory
 
 As in surface_battery, hiding the attribute leaves an empty "dptf"
 directory on an AC device without the "has_dptf" property. Use
@@ -2011,7 +2012,7 @@ Patchset: surface-sam
  1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/power/supply/surface_charger.c b/drivers/power/supply/surface_charger.c
-index 11e39bce9..fc0651828 100644
+index 60bbbade5..fcbf57ad6 100644
 --- a/drivers/power/supply/surface_charger.c
 +++ b/drivers/power/supply/surface_charger.c
 @@ -12,6 +12,7 @@
@@ -2048,12 +2049,12 @@ index 11e39bce9..fc0651828 100644
 -- 
 2.56.1
 
-From 24f28b2e341c2bf69dbe633390850f109289b134 Mon Sep 17 00:00:00 2001
+From 208c3e12f62c6882aeed8c2bcdca4186edfaae72 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 7 Dec 2026 16:37:43 +0100
-Subject: [PATCH] power: supply: surface_charger: Correct the unknown adapter
- rating text
+Subject: [PATCH 22/30] power: supply: surface_charger: Correct the unknown
+ adapter rating text
 
 The comment says that the EC reports 0x80000000 while no rating is
 known, for example without an adapter. Without an adapter the Surface
@@ -2151,7 +2152,7 @@ index 176533cd3..4b5436497 100644
  
  		Access: Read
 diff --git a/drivers/power/supply/surface_charger.c b/drivers/power/supply/surface_charger.c
-index fc0651828..ec29089ab 100644
+index fcbf57ad6..3ca464f8e 100644
 --- a/drivers/power/supply/surface_charger.c
 +++ b/drivers/power/supply/surface_charger.c
 @@ -48,7 +48,11 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_artg, __le32, {
@@ -2170,12 +2171,12 @@ index fc0651828..ec29089ab 100644
 -- 
 2.56.1
 
-From d085a7c14816618fba557d0ab95bb628bd2269b9 Mon Sep 17 00:00:00 2001
+From a5cb3cd363faab43aca6521671aaa4e07fdc62c4 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 7 Dec 2026 16:37:44 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Rename SP9 DPTF node
- group to SP9
+Subject: [PATCH 23/30] platform/surface: aggregator_registry: Rename SP9 DPTF
+ node group to SP9
 
 Since the group of Surface Pro 12 (Intel) has its own name, "sp9" is free
 again. Rename ssam_node_group_sp9_dptf to ssam_node_group_sp9, as in the
@@ -2190,7 +2191,7 @@ Patchset: surface-sam
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index fae51c6da..09276318c 100644
+index be1691c5f..6af971ea4 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -458,8 +458,8 @@ static const struct software_node *ssam_node_group_sp12[] = {
@@ -2204,7 +2205,7 @@ index fae51c6da..09276318c 100644
  	&ssam_node_root,
  	&ssam_node_hub_kip,
  	&ssam_node_bat_ac_dptf,
-@@ -540,13 +540,13 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+@@ -542,13 +542,13 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	{ "MSHW0263", (unsigned long)ssam_node_group_sp8 },
  
  	/* Surface Pro 9 */
@@ -2224,12 +2225,12 @@ index fae51c6da..09276318c 100644
 -- 
 2.56.1
 
-From 323e41d5fe21e4777317ee43f4da08a6964295d1 Mon Sep 17 00:00:00 2001
+From e0219ec0ea93fe2612be5a4311c8e96227b05c4c Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Tue, 8 Dec 2026 09:08:01 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add the Surface Book 3
- fans only on the 15" model
+Subject: [PATCH 24/30] platform/surface: aggregator_registry: Add the Surface
+ Book 3 fans only on the 15" model
 
 The 13.5" Surface Book 3 shares the ACPI ID (MSHW0117) with the 15"
 model, so it got the three fan nodes as well, although its fans are not
@@ -2261,7 +2262,7 @@ Patchset: surface-sam
  1 file changed, 38 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 09276318c..946c62945 100644
+index 6af971ea4..5c4dea68f 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -10,6 +10,7 @@
@@ -2302,7 +2303,7 @@ index 09276318c..946c62945 100644
  	&ssam_node_root,
  	&ssam_node_hub_base,
  	&ssam_node_bat_ac_dptf,
-@@ -613,6 +637,17 @@ static const struct of_device_id ssam_platform_hub_of_match[] __maybe_unused = {
+@@ -617,6 +641,17 @@ static const struct of_device_id ssam_platform_hub_of_match[] __maybe_unused = {
  	{ },
  };
  
@@ -2320,7 +2321,7 @@ index 09276318c..946c62945 100644
  static int ssam_platform_hub_probe(struct platform_device *pdev)
  {
  	const struct software_node **nodes;
-@@ -627,6 +662,9 @@ static int ssam_platform_hub_probe(struct platform_device *pdev)
+@@ -631,6 +666,9 @@ static int ssam_platform_hub_probe(struct platform_device *pdev)
  			return -ENODEV;
  	}
  
@@ -2333,12 +2334,12 @@ index 09276318c..946c62945 100644
 -- 
 2.56.1
 
-From 89acfd098bee3a9f90d7ed0fd32de0ff135a7869 Mon Sep 17 00:00:00 2001
+From 597b0243ca0859c359a8136b31467aaf0573491d Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Tue, 8 Dec 2026 09:08:09 +0100
-Subject: [PATCH] power: supply: surface_battery: Keep the last complete DPTF
- data on failure
+Subject: [PATCH 25/30] power: supply: surface_battery: Keep the last complete
+ DPTF data on failure
 
 The SSAM core copies a response into the caller's buffer before the
 request helper checks its length. A short response to the DPTF request
@@ -2402,7 +2403,7 @@ index 4b5436497..325059822 100644
  		The embedded controller provides this value for platform power
  		management (DPTF) and updates it when the power source changes
 diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index 286eb3f1f..278027e38 100644
+index 5a90bc0b6..8ced09c41 100644
 --- a/drivers/power/supply/surface_battery.c
 +++ b/drivers/power/supply/surface_battery.c
 @@ -84,8 +84,9 @@ static_assert(sizeof(struct spwr_bst) == 16);
@@ -2448,12 +2449,12 @@ index 286eb3f1f..278027e38 100644
 -- 
 2.56.1
 
-From 06aefda1b5b0e401d9edc169d9f8751bf819e664 Mon Sep 17 00:00:00 2001
+From 1a9bf56b6d9602e2cf59ffece4608c308d0a5019 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 14 Dec 2026 09:13:30 +0100
-Subject: [PATCH] power: supply: surface_charger: Request the adapter rating at
- probe
+Subject: [PATCH 26/30] power: supply: surface_charger: Request the adapter
+ rating at probe
 
 The driver creates dptf/adapter_rating_mw on every AC device with the
 "has_dptf" property without trying the request. An EC that does not
@@ -2484,7 +2485,7 @@ Patchset: surface-sam
  1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/power/supply/surface_charger.c b/drivers/power/supply/surface_charger.c
-index ec29089ab..f0126808d 100644
+index 3ca464f8e..944ce4524 100644
 --- a/drivers/power/supply/surface_charger.c
 +++ b/drivers/power/supply/surface_charger.c
 @@ -74,7 +74,7 @@ struct spwr_ac_device {
@@ -2526,11 +2527,11 @@ index ec29089ab..f0126808d 100644
 -- 
 2.56.1
 
-From 19a314be787b4ae565676a63c69295caf75d6b31 Mon Sep 17 00:00:00 2001
+From e34a65f9145e3ee127b907c02fe66fcc3bcbbd4b Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 14 Dec 2026 09:13:31 +0100
-Subject: [PATCH] power: supply: surface_battery: Align with the upstream
+Subject: [PATCH 27/30] power: supply: surface_battery: Align with the upstream
  submission
 
 Use u8 for the version byte in struct spwr_dptf, as the rest of the
@@ -2614,7 +2615,7 @@ index 325059822..f76beefc5 100644
  Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
  Description:
 diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index 278027e38..55aebced4 100644
+index 8ced09c41..3de02532b 100644
 --- a/drivers/power/supply/surface_battery.c
 +++ b/drivers/power/supply/surface_battery.c
 @@ -89,7 +89,7 @@ static_assert(sizeof(struct spwr_bst) == 16);
@@ -2629,11 +2630,11 @@ index 278027e38..55aebced4 100644
 -- 
 2.56.1
 
-From f4284fb9e2bf1a9544946c49fa168e5e69f19c43 Mon Sep 17 00:00:00 2001
+From 6ed9ef90ba7e98154f012f501d3d41591b39e76f Mon Sep 17 00:00:00 2001
 From: Emfox Zhou <emfox@debian.org>
 Date: Fri, 20 Nov 2026 22:51:16 +0800
-Subject: [PATCH] platform/surface: aggregator_registry: Add thermal sensors
- and fan to Surface Pro 8
+Subject: [PATCH 28/30] platform/surface: aggregator_registry: Add thermal
+ sensors and fan to Surface Pro 8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -2659,7 +2660,7 @@ Patchset: surface-sam
  1 file changed, 2 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 946c62945..5355549ac 100644
+index 5c4dea68f..7b22bd285 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -453,6 +453,8 @@ static const struct software_node *ssam_node_group_sp8[] = {
@@ -2674,12 +2675,12 @@ index 946c62945..5355549ac 100644
 -- 
 2.56.1
 
-From c47e1fbceb8671f74f7a509e0f2189b7a11a89f7 Mon Sep 17 00:00:00 2001
+From 1feb031fe6c8fe534b9ce319c402bffd344de29a Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Wed, 2 Dec 2026 12:52:37 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add thermal sensors
- and fan speed for Surface Laptop 4 (Intel)
+Subject: [PATCH 29/30] platform/surface: aggregator_registry: Add thermal
+ sensors and fan speed for Surface Laptop 4 (Intel)
 
 The Surface Laptop 4 (Intel) EC provides the same thermal sensor (TMP,
 function 2) and fan speed (FAN, instance 1) interfaces as the newer
@@ -2748,7 +2749,7 @@ Patchset: surface-sam
  1 file changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 5355549ac..1d6c95fcf 100644
+index 7b22bd285..6743eb43b 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -332,7 +332,7 @@ static const struct software_node *ssam_node_group_sl3[] = {
@@ -2781,7 +2782,7 @@ index 5355549ac..1d6c95fcf 100644
  /* Devices for Surface Laptop 5. */
  static const struct software_node *ssam_node_group_sl5[] = {
  	&ssam_node_root,
-@@ -595,8 +609,8 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
+@@ -597,8 +611,8 @@ static const struct acpi_device_id ssam_platform_hub_acpi_match[] = {
  	/* Surface Laptop 3 (15", AMD) and 4 (15", AMD) */
  	{ "MSHW0110", (unsigned long)ssam_node_group_sl3_dptf },
  
@@ -2795,12 +2796,12 @@ index 5355549ac..1d6c95fcf 100644
 -- 
 2.56.1
 
-From acbb93d1bde5d5b5f84a8fdeeae35aaf6e6600f2 Mon Sep 17 00:00:00 2001
+From 1f4df7c63f160cd823c791920f7ffbe2be4df457 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Tue, 8 Dec 2026 09:09:15 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add thermal sensors
- for Surface Pro 7+
+Subject: [PATCH 30/30] platform/surface: aggregator_registry: Add thermal
+ sensors for Surface Pro 7+
 
 The Surface Pro 7+ EC provides the same thermal sensor interface (TMP,
 function 2) as the newer devices that already list it, but the Surface
@@ -2850,7 +2851,7 @@ Patchset: surface-sam
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
-index 1d6c95fcf..2ecf14ca3 100644
+index 6743eb43b..0e9803301 100644
 --- a/drivers/platform/surface/surface_aggregator_registry.c
 +++ b/drivers/platform/surface/surface_aggregator_registry.c
 @@ -457,6 +457,7 @@ static const struct software_node *ssam_node_group_sp7_dptf[] = {

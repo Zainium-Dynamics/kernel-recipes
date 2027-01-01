@@ -1,7 +1,7 @@
-From 539f3b1c0605c3bb9a004a202f6dc4967b69fad3 Mon Sep 17 00:00:00 2001
+From 82b56cdedbaac956cee98a4cec3b714a2c773e13 Mon Sep 17 00:00:00 2001
 From: Dorian Stoll <dorian.stoll@tmsp.io>
 Date: Sun, 11 Dec 2022 12:03:38 +0100
-Subject: [PATCH] iommu: intel: Disable source id verification for ITHC
+Subject: [PATCH 1/3] iommu: intel: Disable source id verification for ITHC
 
 Signed-off-by: Dorian Stoll <dorian.stoll@tmsp.io>
 Patchset: ithc
@@ -39,10 +39,10 @@ index 25c26f706..772bb0d8e 100644
 -- 
 2.56.1
 
-From 32a82fb8b30f1b0449c1269c1424ed47d29dbe60 Mon Sep 17 00:00:00 2001
+From 9d11b0e74bbe978559366bbbce3f401e09820a2e Mon Sep 17 00:00:00 2001
 From: quo <tuple@list.ru>
 Date: Sun, 11 Dec 2022 12:10:54 +0100
-Subject: [PATCH] hid: Add support for Intel Touch Host Controller
+Subject: [PATCH 2/3] hid: Add support for Intel Touch Host Controller
 
 Based on quo/ithc-linux@34539af4726d.
 
@@ -86,10 +86,10 @@ Patchset: ithc
  create mode 100644 drivers/hid/ithc/ithc.h
 
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index cc73aad7c..e347d57e8 100644
+index e2fb46d44..397518fa0 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -1537,6 +1537,8 @@ source "drivers/hid/intel-thc-hid/Kconfig"
+@@ -1555,6 +1555,8 @@ source "drivers/hid/intel-thc-hid/Kconfig"
  
  source "drivers/hid/ipts/Kconfig"
  
@@ -99,10 +99,10 @@ index cc73aad7c..e347d57e8 100644
  
  # USB support may be used with HID disabled
 diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index 3d26c2289..30970c797 100644
+index 5dbf25aa7..38b3bc5bf 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
-@@ -186,3 +186,4 @@ obj-$(CONFIG_SURFACE_HID_CORE)  += surface-hid/
+@@ -187,3 +187,4 @@ obj-$(CONFIG_SURFACE_HID_CORE)  += surface-hid/
  obj-$(CONFIG_INTEL_THC_HID)     += intel-thc-hid/
  
  obj-$(CONFIG_HID_IPTS)          += ipts/
@@ -2778,11 +2778,11 @@ index 000000000..aec320d4e
 -- 
 2.56.1
 
-From b521e3d0452f6d247c90eb331dea55f63a3a23b7 Mon Sep 17 00:00:00 2001
+From 58221cc9c7940bbca17f0cce2bf00acf7aea7794 Mon Sep 17 00:00:00 2001
 From: technosf <535060+technosf@users.noreply.github.com>
 Date: Mon, 2 Nov 2026 16:39:19 -0800
-Subject: [PATCH] HID: intel-thc-hid: intel-thc: Use page count when copying
- read DMA buffer
+Subject: [PATCH 3/3] HID: intel-thc-hid: intel-thc: Use page count when
+ copying read DMA buffer
 
 sg_copy_to_buffer() walks the CPU-side scatterlist, so it needs the
 number of pages passed to dma_map_sg(), not the number of mapped
@@ -2804,7 +2804,7 @@ Patchset: ithc
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-index 7ceb8aeec..80ac4bb44 100644
+index c80ef8c20..ebd9180a0 100644
 --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
 +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
 @@ -641,7 +641,8 @@ static int read_dma_buffer(struct thc_device *dev,

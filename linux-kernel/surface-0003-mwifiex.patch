@@ -1,7 +1,7 @@
-From 060a94ddc173e11587739d628aa5a60d530739f2 Mon Sep 17 00:00:00 2001
+From 6d12373a72ede150e65bb67555d84f99c0654233 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jonas=20Dre=C3=9Fler?= <verdre@v0yd.nl>
 Date: Tue, 3 Nov 2020 13:28:04 +0100
-Subject: [PATCH] mwifiex: Add quirk resetting the PCI bridge on MS Surface
+Subject: [PATCH 1/4] mwifiex: Add quirk resetting the PCI bridge on MS Surface
  devices
 
 The most recent firmware of the 88W8897 card reports a hardcoded LTR
@@ -32,7 +32,7 @@ Patchset: mwifiex
  3 files changed, 31 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
-index a9425e9a9..75c3a0377 100644
+index ecbe864b0..1d2137699 100644
 --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
 +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
 @@ -1702,9 +1702,21 @@ mwifiex_pcie_send_boot_cmd(struct mwifiex_adapter *adapter, struct sk_buff *skb)
@@ -165,10 +165,10 @@ index d6ff964ae..5d30ae39d 100644
 -- 
 2.56.1
 
-From 47b1067d6267ac4fb8e4c1e55824d32e9ac66130 Mon Sep 17 00:00:00 2001
+From 0e348fce7a4f0c06080a692a707ba60325d2808c Mon Sep 17 00:00:00 2001
 From: Tsuchiya Yuto <kitakar@gmail.com>
 Date: Sun, 4 Oct 2020 00:11:49 +0900
-Subject: [PATCH] mwifiex: pcie: disable bridge_d3 for Surface gen4+
+Subject: [PATCH 2/4] mwifiex: pcie: disable bridge_d3 for Surface gen4+
 
 Currently, mwifiex fw will crash after suspend on recent kernel series.
 On Windows, it seems that the root port of wifi will never enter D3 state
@@ -187,7 +187,7 @@ Patchset: mwifiex
  3 files changed, 27 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
-index 75c3a0377..b82158821 100644
+index 1d2137699..f1b473a3f 100644
 --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
 +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
 @@ -377,6 +377,7 @@ static int mwifiex_pcie_probe(struct pci_dev *pdev,
@@ -320,11 +320,11 @@ index 5d30ae39d..c14eb56eb 100644
 -- 
 2.56.1
 
-From c26e4aa97e8908da6b5996de4202a6369d876872 Mon Sep 17 00:00:00 2001
+From 8775001a2ca325972385a6bf7989ad6dae153d48 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jonas=20Dre=C3=9Fler?= <verdre@v0yd.nl>
 Date: Thu, 25 Mar 2021 11:33:02 +0100
-Subject: [PATCH] Bluetooth: btusb: Lower passive lescan interval on Marvell
- 88W8897
+Subject: [PATCH 3/4] Bluetooth: btusb: Lower passive lescan interval on
+ Marvell 88W8897
 
 The Marvell 88W8897 combined wifi and bluetooth card (pcie+usb version)
 is used in a lot of Microsoft Surface devices, and all those devices
@@ -352,30 +352,31 @@ discovered.
 
 Patchset: mwifiex
 ---
- drivers/bluetooth/btusb_main.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/bluetooth/btusb_main.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 2cc28d4af..890eae891 100644
+index 95398e2ca..11539350f 100644
 --- a/drivers/bluetooth/btusb_main.c
 +++ b/drivers/bluetooth/btusb_main.c
-@@ -68,6 +68,7 @@ static struct usb_driver btusb_driver;
- #define BTUSB_INTEL_NO_WBS_SUPPORT	BIT(26)
+@@ -71,6 +71,7 @@ static struct usb_driver btusb_driver;
  #define BTUSB_ACTIONS_SEMI		BIT(27)
  #define BTUSB_BARROT			BIT(28)
-+#define BTUSB_LOWER_LESCAN_INTERVAL	BIT(29)
+ #define BTUSB_QUALCOMM			BIT(30)
++#define BTUSB_LOWER_LESCAN_INTERVAL	BIT(31)
  
  static const struct usb_device_id btusb_table[] = {
  	/*
-@@ -484,6 +485,7 @@ static const struct usb_device_id quirks_table[] = {
+@@ -495,6 +496,8 @@ static const struct usb_device_id quirks_table[] = {
  	{ USB_DEVICE(0x1286, 0x2044), .driver_info = BTUSB_MARVELL },
  	{ USB_DEVICE(0x1286, 0x2046), .driver_info = BTUSB_MARVELL },
  	{ USB_DEVICE(0x1286, 0x204e), .driver_info = BTUSB_MARVELL },
 +	{ USB_DEVICE(0x1286, 0x204c), .driver_info = BTUSB_LOWER_LESCAN_INTERVAL },
++
  
  	/*
  	 * NXP IW610 BT interfaces (Marvell-lineage silicon, same quirk as
-@@ -4382,6 +4384,19 @@ static int btusb_probe(struct usb_interface *intf,
+@@ -4613,6 +4616,19 @@ static int btusb_probe(struct usb_interface *intf,
  	if (id->driver_info & BTUSB_MARVELL)
  		hdev->set_bdaddr = btusb_set_bdaddr_marvell;
  
@@ -398,10 +399,11 @@ index 2cc28d4af..890eae891 100644
 -- 
 2.56.1
 
-From 3d2e23ad7935a93102683f61f52b976137a4bf2a Mon Sep 17 00:00:00 2001
+From df923f5af998ed223d548674cb11cbffe88d7ed4 Mon Sep 17 00:00:00 2001
 From: Thijs Franssen <54217714+tfranssen@users.noreply.github.com>
 Date: Mon, 9 Nov 2026 16:26:01 +0100
-Subject: [PATCH] mwifiex: pcie: cancel card work before clearing card->adapter
+Subject: [PATCH 4/4] mwifiex: pcie: cancel card work before clearing
+ card->adapter
 
 In mwifiex_remove_card(), mwifiex_unregister_dev() sets card->adapter = NULL
 before mwifiex_free_adapter() -> mwifiex_cleanup_pcie() calls
@@ -421,7 +423,7 @@ Patchset: mwifiex
  1 file changed, 5 insertions(+)
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
-index b82158821..c19be081c 100644
+index f1b473a3f..88c79897f 100644
 --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
 +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
 @@ -2849,6 +2849,9 @@ static void mwifiex_pcie_work(struct work_struct *work)

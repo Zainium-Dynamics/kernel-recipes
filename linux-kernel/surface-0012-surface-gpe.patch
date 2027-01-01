@@ -1,7 +1,7 @@
-From 30dc56005d194f5f2472d368ba667eef8a33ac76 Mon Sep 17 00:00:00 2001
+From d333e539ec562beb1be2b4d80c9c82f2008acc8a Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sun, 12 Mar 2023 01:41:57 +0100
-Subject: [PATCH] platform/surface: gpe: Add support for Surface Pro 9
+Subject: [PATCH 1/4] platform/surface: gpe: Add support for Surface Pro 9
 
 Add the lid GPE used by the Surface Pro 9.
 
@@ -12,7 +12,7 @@ Patchset: surface-gpe
  1 file changed, 17 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_gpe.c b/drivers/platform/surface/surface_gpe.c
-index 29b264f2a..ead858cdc 100644
+index 60c19283c..8d8be26e7 100644
 --- a/drivers/platform/surface/surface_gpe.c
 +++ b/drivers/platform/surface/surface_gpe.c
 @@ -42,6 +42,11 @@ static const struct property_entry lid_device_props_l4F[] = {
@@ -49,10 +49,10 @@ index 29b264f2a..ead858cdc 100644
 -- 
 2.56.1
 
-From e61a1bc26646915e0df76d4d748c1d44963215a8 Mon Sep 17 00:00:00 2001
+From c2374811a57d824ea6c9e62d377b5fde9bf8682c Mon Sep 17 00:00:00 2001
 From: Londo Spark <ridecar2@gmail.com>
 Date: Tue, 15 Dec 2026 05:35:33 +0000
-Subject: [PATCH] platform/surface: gpe: Add support for Surface Pro 7+
+Subject: [PATCH 2/4] platform/surface: gpe: Add support for Surface Pro 7+
 
 Add the lid GPE used by the Surface Pro 7+ (Tiger Lake). The device
 exercises GPE 0x4B for lid transitions (the existing l4B property set);
@@ -75,7 +75,7 @@ Patchset: surface-gpe
  1 file changed, 8 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_gpe.c b/drivers/platform/surface/surface_gpe.c
-index ead858cdc..cf188649e 100644
+index 8d8be26e7..8b6a913d8 100644
 --- a/drivers/platform/surface/surface_gpe.c
 +++ b/drivers/platform/surface/surface_gpe.c
 @@ -105,6 +105,14 @@ static const struct dmi_system_id dmi_lid_device_table[] = {
@@ -96,10 +96,11 @@ index ead858cdc..cf188649e 100644
 -- 
 2.56.1
 
-From 5ec33ced672fba4756f37b79e7613ee6dfee547a Mon Sep 17 00:00:00 2001
+From 3123ab1e33a99ea1215894c6b41ac419faeb1ad1 Mon Sep 17 00:00:00 2001
 From: Danylo Dermenzhy <dvaderfun@gmail.com>
 Date: Tue, 20 Oct 2026 17:05:02 -0400
-Subject: [PATCH] platform/surface: Add driver for Surface GPU power controller
+Subject: [PATCH 3/4] platform/surface: Add driver for Surface GPU power
+ controller
 
 Surface Laptop Studio devices with a discrete NVIDIA GPU have an ACPI
 "Surface IHV GPU Power Controller" device (MSHW0216). On Windows, a
@@ -354,11 +355,11 @@ index 000000000..614f4cba1
 -- 
 2.56.1
 
-From 377af6c857be7b9e0474835569e81eba520ae640 Mon Sep 17 00:00:00 2001
+From b990f96d46efa7ec58fca6b0279d5fe7fcf38c55 Mon Sep 17 00:00:00 2001
 From: Noah Meyerhans <nmeyerhans@linux.microsoft.com>
 Date: Thu, 17 Sep 2026 14:14:39 -0400
-Subject: [PATCH] platform/surface: gpe: Add support for Surface Laptop 5 for
- Business
+Subject: [PATCH 4/4] platform/surface: gpe: Add support for Surface Laptop 5
+ for Business
 
 Signed-off-by: Noah Meyerhans <nmeyerhans@linux.microsoft.com>
 Patchset: surface-gpe
@@ -367,7 +368,7 @@ Patchset: surface-gpe
  1 file changed, 8 insertions(+)
 
 diff --git a/drivers/platform/surface/surface_gpe.c b/drivers/platform/surface/surface_gpe.c
-index cf188649e..e60412f74 100644
+index 8b6a913d8..e2d4be89b 100644
 --- a/drivers/platform/surface/surface_gpe.c
 +++ b/drivers/platform/surface/surface_gpe.c
 @@ -57,6 +57,14 @@ static const struct property_entry lid_device_props_l57[] = {
